@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оле. Ночь, с которой всё началось</title>
+<style>
+  :root{--rose:#ff5d8f;--gold:#ffc857;--ink:#12060c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:#0d0510;color:#ffe9f1;font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+       overflow-x:hidden;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+  #stars,#waves,#rain{position:fixed;inset:0;z-index:0;pointer-events:none}
+  #stars{background:#0a040e}
+  #waves{display:none}
+  .scene{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;
+         overflow:hidden;padding:9vh 7vw;border-bottom:1px solid rgba(255,120,160,.1)}
+  .scene-inner{max-width:760px;width:100%;position:relative;z-index:3}
+  .scene-tag{font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);opacity:.85;margin-bottom:22px;font-weight:600}
+  .scene h2{font-size:clamp(24px,4vw,46px);font-weight:800;line-height:1.15;margin-bottom:26px;letter-spacing:.5px;
+            text-shadow:0 0 34px rgba(255,90,130,.35)}
+  .scene p{font-size:clamp(15px,1.9vw,20px);line-height:1.62;opacity:.92}
+  .type{display:inline}
+  .cursor{display:inline-block;width:7px;margin-left:2px;background:var(--rose);animation:blink 1.05s steps(1,end) infinite;vertical-align:bottom}
+  @keyframes blink{50%{opacity:0}}
+  .sc-h1{background:linear-gradient(160deg,#14070f,#230a1e 55%,#2f0c2e)}
+  .sc-h1 h2{font-size:clamp(30px,5.2vw,60px)}
+  .sc-rain{background:linear-gradient(180deg,#150b1d,#0f0716)}
+  .sc-road{background:linear-gradient(180deg,#1b1030,#12091f)}
+  .sc-garden{background:linear-gradient(160deg,#1d1230,#140a20)}
+  .sc-sea{background:linear-gradient(160deg,#0e1026,#1a1436)}
+  .sc-moon{background:radial-gradient(circle at 78% 22%,#211333,#0c0514 70%)}
+  .sc-final{background:radial-gradient(circle at 50% 90%,#3a0c24,#150510 72%)}
+  .petal{position:absolute;top:-24px;color:#ffa8c8;font-size:15px;opacity:.72;z-index:1;pointer-events:none;
+         animation:petalFall linear forwards}
+  @keyframes petalFall{0%{transform:translate(0,-8vh) rotate(0)}100%{transform:translate(var(--dx),115vh) rotate(var(--rot))}}
+  .dot{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:14px;align-items:center}
+  .dot b{display:block;font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:14px;opacity:.9;writing-mode:vertical-rl;transform:rotate(180deg)}
+  .dot span{width:9px;height:9px;border-radius:50%;background:#fff3;transition:.4s;border:1px solid #ff8fb0;cursor:pointer}
+  .dot span.on{background:var(--rose);box-shadow:0 0 12px #ff4a78;width:13px;height:13px}
+  .pg{position:fixed;left:0;top:0;height:4px;background:var(--rose);z-index:9;width:0;box-shadow:0 0 16px #ff5d8f}
+  .enter{position:relative;z-index:6;display:inline-block;margin-top:36px;padding:15px 34px;border:1px solid #ff8fb0;
+         color:#fff;font-size:17px;font-weight:700;letter-spacing:1px;cursor:pointer;text-decoration:none;
+         background:linear-gradient(120deg,#ff4a78,#c44d9b);border-radius:999px;box-shadow:0 10px 30px rgba(255,70,120,.35);transition:.25s}
+  .enter:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(255,70,120,.55)}
+  .enter:active{transform:scale(.97)}
+  .finale{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;padding:8vh 7vw;text-align:center}
+  .finale.show{display:flex;animation:rise 1.2s ease-out}
+  @keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+  .finale h1{font-size:clamp(30px,6vw,68px);font-weight:900;line-height:1.1;text-shadow:0 0 40px rgba(255,60,120,.5);max-width:900px;padding:20px 0 14px}
+  .finale p{font-size:clamp(17px,2.4vw,24px);opacity:.95;max-width:680px;line-height:1.6}
+  #fh{position:fixed;inset:0;z-index:25;pointer-events:none}
+  .kbd-hint{position:fixed;bottom:22px;left:0;width:100%;text-align:center;z-index:7;color:#ffc6dd;font-size:13px;opacity:.65;letter-spacing:.4px}
+  @media (max-width:640px){.dot{right:14px;top:auto;bottom:90px;flex-direction:row;align-items:flex-end;gap:8px}
+    .dot b{margin:0 0 10px;writing-mode:horizontal-tb;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<canvas id="waves"></canvas>
+<div id="rain"></div>
+<section class="scene sc-h1" data-scene="1">
+  <div class="scene-inner">
+    <div class="scene-tag">Станция первая · Ночь</div>
+    <h2>Ночь, с которой всё началось</h2>
+    <p data-t="Я не верил в любовь с первого взгляда - пока не увидел тебя под фонарём. С этого вечера всё началось и с тех пор ни разу не остановилось."><span class="type"></span><span class="cursor"></span></p>
+    <a class="enter" id="enter">Открыть письмо</a>
+  </div>
+</section>
+
+<section class="scene sc-rain" data-scene="2">
+  <div class="scene-inner">
+    <div class="scene-tag">Станция вторая · Дождь</div>
+    <h2>Дождь был громче моего сердца. Почти.</h2>
+    <p data-t="Шёл дождь, а я стоял и слушал, как капли стучат по карнизу. И понял: сердце в груди стучит громче. Оно выбивало одно и то же - Оля. Оля. Оля."><span class="type"></span><span class="cursor"></span></p>
+  </div>
+</section>
+
+<section class="scene sc-road" data-scene="3">
+  <div class="scene-inner">
+    <div class="scene-tag">Станция третья · Дорога</div>
+    <h2>Ночная дорога, которую не хотелось заканчивать</h2>
+    <p data-t="Мы шли молча - и это было самое лёгкое молчание в моей жизни. Я смотрел, как ты убираешь волосы с лица, и думал только об одном: пусть эта дорога не кончается никогда."><span class="type"></span><span class="cursor"></span></p>
+  </div>
+</section>
+
+<section class="scene sc-garden" data-scene="4">
+  <div class="scene-inner">
+    <div class="scene-tag">Станция четвёртая · Сад</div>
+    <h2>Там я впервые сказал это вслух</h2>
+    <p data-t="В саду было темно и пахло яблонями. Я сказал «я люблю тебя» тише, чем собирался, но ты услышала. Ты улыбнулась, и весь сад стал светлее."><span class="type"></span><span class="cursor"></span></p>
+  </div>
+</section>
+
+<section class="scene sc-sea" data-scene="5">
+  <div class="scene-inner">
+    <div class="scene-tag">Станция пятая · Море</div>
+    <h2>Я люблю тебя на всех языках сразу</h2>
+    <p data-t="Море шумело ровно, как дыхание. Я пробовал перевести то, что чувствую, на любой язык, который знаю: I love you. Je t'aime. И всё равно вышло по-русски: я люблю тебя очень, очень, очень сильно."><span class="type"></span><span class="cursor"></span></p>
+  </div>
+</section>
+
+<section class="scene sc-moon" data-scene="6">
+  <div class="scene-inner">
+    <div class="scene-tag">Станция шестая · Луна</div>
+    <h2>Луна. Тишина. И самая большая правда.</h2>
+    <p data-t="Ночью всё становится честнее. И в тишине, под самой большой луной в моей жизни, я говорю это - как есть, без украшений и без страха: я невероятно сильно люблю тебя, Оля."><span class="type"></span><span class="cursor"></span></p>
+  </div>
+</section>
+
+<section class="scene sc-h1" data-scene="7">
+  <div class="scene-inner">
+    <div class="scene-tag">Станция седьмая · Слова</div>
+    <h2>Сколько ни повторяй - всё мало</h2>
+    <p data-t="Я люблю тебя. · I love you. · Ты - моё самое любимое чудо. · Я люблю тебя больше, чем вчера. · Оля, ты сводишь меня с ума - и мне это нравится. · Я невероятно сильно люблю тебя, Оля ♥"><span class="type"></span><span class="cursor"></span></p>
+  </div>
+</section>
+
+<section class="scene sc-final" data-scene="8">
+  <div class="scene-inner">
+    <div class="scene-tag">Финал</div>
+    <h2>Осталось одно - сказать тебе всё это в лицо</h2>
+    <p data-t="Открой последнее слово. Оно не кончается и не умолкает - как и моя любовь."><span class="type"></span><span class="cursor"></span></p>
+    <a class="enter" id="sayall">Сказать всё</a>
+  </div>
+</section>
+
+<div class="finale" id="finale">
+  <h1>Оля, я невероятно сильно люблю тебя ♥</h1>
+  <p>Я люблю тебя очень, очень, очень сильно - больше, чем можно уместить в слова, в сайты и в целое небо из сердец.</p>
+</div>
+
+<div class="pg" id="pg"></div>
+<div class="dot" id="dotnav"><b>Оле</b></div>
+<div class="kbd-hint">листай вниз · точки справа - прыжок к станции · клик в любом месте - сердечки</div>
+<canvas id="fh"></canvas>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const scenes = [...document.querySelectorAll('.scene')];
+  let cur = 1;
+  const H = () => window.innerHeight, W = () => window.innerWidth;
+
+  /* ---------- звёзды ---------- */
+  const cs = $('stars'), cx = cs.getContext('2d');
+  let stars = [];
+  function starsResize(){ cs.width = W()*2; cs.height = H()*2; cx.setTransform(2,0,0,2,0,0);
+    stars = Array.from({length: 90}, () => ({x: Math.random()*W(), y: Math.random()*H(), r: .5+Math.random()*1.3, a: .3+Math.random()*.7, s: .01+Math.random()*.04})); }
+  starsResize(); window.addEventListener('resize', starsResize);
+  (function starsLoop(){
+    cx.clearRect(0,0,W(),H());
+    for(const st of stars){ st.a += st.s*(Math.random()<.5?1:-1); st.a = Math.max(.15,Math.min(1,st.a));
+      cx.globalAlpha = st.a; cx.fillStyle = '#ffe6f0'; cx.fillRect(st.x,st.y,st.r,st.r); }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(starsLoop);
+  })();
+
+  /* ---------- дождь (грань 2) ---------- */
+  const rainStyle = document.createElement('style');
+  rainStyle.textContent = '.drop{position:absolute;top:-12px;width:2px;height:14px;background:rgba(255,190,210,.55);border-radius:2px;animation:dropFall linear infinite}\n' +
+    '@keyframes dropFall{0%{transform:translateY(-12px)}100%{transform:translateY(110vh)}}';
+  document.head.appendChild(rainStyle);
+  const rain = $('rain');
+  function makeRain(){
+    rain.innerHTML = '';
+    const n = Math.min(90, Math.floor(W()/18));
+    for(let i=0;i<n;i++){ const d = document.createElement('span'); d.className='drop';
+      d.style.left = Math.random()*100+'vw'; d.style.animationDuration = (3+Math.random()*4)+'s';
+      d.style.animationDelay = Math.random()*4+'s'; d.style.opacity = (.3+Math.random()*.5).toFixed(2);
+      rain.appendChild(d); }
+  }
+  makeRain(); window.addEventListener('resize', makeRain);
+
+  /* ---------- волны (грань 5) ---------- */
+  const wv = $('waves'), wx = wv.getContext('2d');
+  let waveT = 0, wavesOn = false;
+  function wavesResize(){ wv.width = W()*2; wv.height = H()*2; wx.setTransform(2,0,0,2,0,0); }
+  wavesResize(); window.addEventListener('resize', wavesResize);
+  (function waveLoop(){
+    if(wavesOn){ wx.clearRect(0,0,W(),H());
+      for(let pass=0;pass<2;pass++){
+        wx.beginPath(); wx.moveTo(0,H());
+        const amp = pass===0? 10:6, frq = pass===0? .004:.007, ph = pass===0? waveT: waveT*1.4+1;
+        for(let x=0;x<=W()+40;x+=6){ const y = H()*.82 + Math.sin((x+ph)*frq)*amp + Math.sin(x*.0013+waveT*1.7)*6; wx.lineTo(x,y); }
+        wx.lineTo(W(),H()); wx.closePath();
+        wx.fillStyle = pass===0? 'rgba(90,60,140,.22)' : 'rgba(255,120,170,.10)'; wx.fill(); }
+      waveT += .6; }
+    requestAnimationFrame(waveLoop);
+  })();
+
+  /* ---------- лепестки (грань 4) ---------- */
+  const garden = scenes[3];
+  if(garden) setInterval(() => {
+    if(!document.hidden && cur===4){ const p = document.createElement('span'); p.className='petal';
+      p.textContent = ['🌸','🍀','♥'][Math.floor(Math.random()*3)];
+      p.style.left = Math.random()*100+'vw'; p.style.setProperty('--dx',(Math.random()*160-80)+'vw');
+      p.style.setProperty('--rot',(Math.random()*540-270)+'deg');
+      p.style.fontSize = (12+Math.random()*16)+'px';
+      const dur = 9+Math.random()*9; p.style.animationDuration = dur+'s';
+      garden.appendChild(p); setTimeout(()=>p.remove(), dur*1000+800); }
+  }, 850);
+
+  /* ---------- тайпинг ---------- */
+  const paras = [...document.querySelectorAll('p[data-t]')];
+  const phraseArr = [
+    'Я люблю тебя. ','I love you. ','Я люблю тебя очень, очень, очень сильно. ',
+    'Ты самое любимое чудо. ','Оля, я невероятно сильно тебя люблю ♥','Я люблю тебя больше, чем вчера. '];
+  function typePara(p){
+    const t = p.dataset.t, box = p.querySelector('.type');
+    if(box.dataset.done) return;
+    box.dataset.done = '1';
+    let i = 0;
+    (function tick(){
+      box.textContent = t.slice(0,++i);
+      if(i < t.length) setTimeout(tick, 28+Math.random()*42);
+    })();
+  }
+  function typePhraseBurst(){
+    const el = document.createElement('div');
+    el.textContent = phraseArr[Math.floor(Math.random()*phraseArr.length)];
+    el.style.cssText = 'position:fixed;z-index:12;pointer-events:none;font-weight:700;color:#fff;font-size:17px;text-shadow:0 0 14px #ff4a78;' +
+      'left:'+(10+Math.random()*80)+'vw;top:'+(20+Math.random()*60)+'vh;opacity:0;animation:flyBy 3.2s ease-out forwards';
+    if(!document.getElementById('flycss')){ const s = document.createElement('style'); s.id='flycss';
+      s.textContent = '@keyframes flyBy{0%{opacity:0;transform:translateY(20px) scale(.8)}15%{opacity:1;transform:translateY(-10vh) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateY(-60vh) scale(1.2)}}';
+      document.head.appendChild(s); }
+    document.body.appendChild(el); setTimeout(()=>el.remove(), 3500);
+  }
+
+  /* ---------- навигация: точки ---------- */
+  const nav = $('dotnav');
+  nav.querySelectorAll('span').forEach(s=>s.remove());
+  scenes.forEach((sc,i)=>{ const sp = document.createElement('span'); sp.dataset.i = String(i+1);
+    sp.addEventListener('click', ()=> jump(i+1)); nav.appendChild(sp); });
+  const dots = [...nav.querySelectorAll('span')];
+
+  function idxFromScroll(){ let best = 1, bestd = 1e9;
+    scenes.forEach(s=>{ const d = Math.abs((window.scrollY||window.pageYOffset) - s.offsetTop); if(d<bestd){bestd=d;best=+s.dataset.scene;} });
+    return best; }
+  function paintNav(){
+    const c = idxFromScroll();
+    if(c!==cur){ cur = c; dots.forEach(d=> d.classList.toggle('on', +d.dataset.i===cur)); }
+    $('pg').style.width = ((cur-1)/7*100)+'%';
+  }
+  let navT = 0;
+  (function navLoop(){ paintNav(); if(!(navT++%3)) maybeType(); requestAnimationFrame(navLoop); })();
+
+  /* тайпинг при появлении сцены */
+  let typedScene = new Set();
+  function maybeType(){
+    const yi = window.scrollY||window.pageYOffset;
+    scenes.forEach(s=>{ if(yi + H()*0.75 > s.offsetTop && !typedScene.has(s.dataset.scene)){
+      typedScene.add(s.dataset.scene); const p = s.querySelector('p[data-t]'); if(p) typePara(p); } }); }
+
+  /* ---------- скролл: сцены, а не свободный скролл ---------- */
+  let busy = false;
+  function jump(n, smooth=true){
+    n = Math.max(1, Math.min(scenes.length, n)); cur = n;
+    const t = scenes[n-1].offsetTop;
+    window.scrollTo({top:t, behavior:smooth?'smooth':'auto'});
+  }
+  function wheelDir(e){ return e.deltaY>0?1:-1; }
+  window.addEventListener('wheel', e=>{ e.preventDefault(); jump(cur+wheelDir(e)); }, {passive:false});
+  let tsY = null;
+  window.addEventListener('touchstart', e=>{ tsY = e.touches[0].clientY; }, {passive:true});
+  window.addEventListener('touchmove', e=>{ if(tsY!==null){ const d = e.touches[0].clientY-tsY; if(Math.abs(d)>40){ jump(cur+(d<0?1:-1)); tsY=null; } } }, {passive:true});
+  window.addEventListener('keydown', e=>{ if(e.key==='ArrowDown'){e.preventDefault();jump(cur+1);} if(e.key==='ArrowUp'){e.preventDefault();jump(cur-1);} });
+  window.addEventListener('resize', ()=> jump(cur,false));
+
+  /* ---------- сердечки: общий рендер на #fh ---------- */
+  const fh = $('fh'), fx = fh.getContext('2d');
+  let fhParts = [];
+  function fhResize(){ fh.width = W()*2; fh.height = H()*2; fx.setTransform(2,0,0,2,0,0); }
+  fhResize(); window.addEventListener('resize', fhResize);
+  function drawH(x,y,size,soft){
+    const s = size/34, g;
+    fx.beginPath(); fx.moveTo(x,y);
+    fx.bezierCurveTo(x-14*s,y-16*s,x-27*s,y-7*s,x,y-23*s);
+    fx.bezierCurveTo(x+27*s,y-7*s,x+14*s,y-16*s,x,y); fx.closePath();
+    if(soft){ g = fx.createRadialGradient(x,y-size*.25,size*.12,x,y,size*.9); g.addColorStop(0,'#ff9ec8'); g.addColorStop(1,'#ff2e6e'); fx.fillStyle=g; }
+    else fx.fillStyle = '#ff3b70'; fx.fill();
+  }
+  (function fhLoop(){
+    fx.clearRect(0,0,W(),H());
+    for(let i=fhParts.length-1;i>=0;i--){ const p=fhParts[i];
+      if(p.g){ p.vy+=p.g; p.l-=p.dec; }
+      p.x+=p.vx + Math.sin(p.sway+=0.03)*.3; p.y+=p.vy; p.rot=(p.rot||0)+(p.rv||.7);
+      if(p.y>H()+80||p.l<=.06||p.x<-90||p.x>W()+90){ fhParts.splice(i,1); continue; }
+      fx.save(); fx.globalAlpha=Math.max(0,p.l); fx.translate(p.x,p.y); fx.rotate(p.rot*Math.PI/180);
+      drawH(0,0,p.size*Math.max(.2,p.l),true); fx.restore(); }
+    requestAnimationFrame(fhLoop);
+  })();
+  function burst(x,y,n){ for(let i=0;i<n;i++){ const a=Math.random()*6.2832, sp=2+Math.random()*5.5;
+    fhParts.push({x,y,size:13+Math.random()*26,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,rot:Math.random()*360,rv:(Math.random()-.5)*6,l:.8,dec:.01+Math.random()*.018,g:.1, sway:Math.random()*6.28}); } }
+  document.addEventListener('click', e=>{ burst(e.clientX, e.clientY-30, 18+Math.floor(Math.random()*14)); });
+  setInterval(()=>{ if(!document.hidden) burst(40+Math.random()*(W()-80), -20, 14+Math.floor(Math.random()*12)); }, 2400);
+
+  /* ---------- кнопки ---------- */
+  $('enter').addEventListener('click', e=>{ e.preventDefault(); typePhraseBurst(); jump(2); });
+  $('sayall').addEventListener('click', e=>{ e.preventDefault(); showFinale(); });
+
+  const finale = $('finale');
+  function showFinale(){
+    finale.classList.add('show'); document.body.style.overflow='hidden';
+    $('waves').style.display='none';
+    for(let k=0;k<3;k++) setTimeout(()=> burst(W()/2, H()/2-40, 70), k*380);
+    setInterval(()=>{ if(finale.classList.contains('show')) burst(60+Math.random()*(W()-120), -20, 26); }, 1600);
+    const itv = setInterval(typePhraseBurst, 700);
+    setTimeout(()=>clearInterval(itv), 7000);
+  }
+  finale.addEventListener('click', ()=> burst(W()/2+ (Math.random()-.5)*300, H()/2-60+ (Math.random()-.5)*200, 40));
+
+  /* ---------- сцены: фоны-анимация ---------- */
+function sceneEffects(){
+  $('rain').style.display = (cur===2)? 'block':'none';
+  wavesOn = (cur===5);
+  $('waves').style.display = wavesOn? 'block':'none';
+}
+  (function effLoop(){ sceneEffects(); requestAnimationFrame(effLoop); })();
+
+  window.scrollTo({top:0});
+})();
+</script>
+</body>
+</html>
