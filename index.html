@@ -2,291 +2,201 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Оле · Сберегатель сердец</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Спокойной ночи, Оля ♥</title>
 <style>
-  :root{--rose:#ff5d8f;--gold:#ffc857;--ink:#12060c}
+  :root{--night:#0b0d1a;--deep:#131026;--moon:#fbf3d8}
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;touch-action:none;overflow:hidden}
-  body{background:#0d0510;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#ffe9f1;cursor:crosshair;user-select:none;-webkit-tap-highlight-color:transparent}
-  #wrap{position:fixed;inset:0}
-  canvas{display:block}
-  .hud{position:fixed;top:16px;left:0;width:100%;display:flex;justify-content:space-between;padding:0 18px;z-index:6;font-weight:700;pointer-events:none}
-  .hud .sc{font-size:20px;text-shadow:0 0 14px rgba(255,60,120,.55)}
-  .hud .lv{color:var(--gold);font-size:16px;letter-spacing:1px;text-transform:uppercase}
-  .lives{position:fixed;top:16px;right:18px;z-index:6;font-size:22px;letter-spacing:2px;pointer-events:none;text-shadow:0 0 12px #ff4a78}
-  .lbl{position:fixed;z-index:5;pointer-events:none;font-weight:700;font-size:17px;text-shadow:0 0 14px #ff4a78;animation:fly 2.6s ease-out forwards}
-  @keyframes fly{0%{opacity:0;transform:translateY(14px) scale(.8)}18%{opacity:1;transform:translateY(-7vh) scale(1.06)}82%{opacity:1}100%{opacity:0;transform:translateY(-62vh) scale(1.25)}}
-  .big{position:fixed;z-index:9;pointer-events:none;font-weight:900;font-size:clamp(26px,5.4vw,58px);text-align:center;text-shadow:0 0 34px rgba(255,60,120,.55);opacity:0;animation:wave 2.2s ease-in-out forwards}
-  @keyframes wave{0%{opacity:0;transform:translateY(16px) scale(.9)}20%{opacity:1;transform:translateY(0) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1.02)}}
-  .ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 7vw;background:radial-gradient(circle at 50% 40%,rgba(40,10,24,.94),rgba(10,3,12,.98) 70%)}
-  .ov h1{font-size:clamp(34px,7vw,76px);font-weight:900;line-height:1.08;text-shadow:0 0 44px rgba(255,60,120,.55);padding:10px 0 16px}
-  .ov p{font-size:clamp(16px,2.3vw,22px);opacity:.94;max-width:620px;line-height:1.6;margin-bottom:34px}
-  .ov .sc-big{font-size:clamp(30px,5.5vw,56px);color:var(--gold);font-weight:800;margin:12px 0 6px;text-shadow:0 0 30px rgba(255,200,87,.5)}
-  .btn{position:relative;z-index:21;padding:17px 46px;border:1px solid #ff8fb0;color:#fff;font-size:19px;font-weight:800;letter-spacing:1px;cursor:pointer;text-decoration:none;
-       background:linear-gradient(120deg,#ff4a78,#c44d9b);border-radius:999px;box-shadow:0 12px 34px rgba(255,70,120,.4);transition:.25s}
-  .btn:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(255,70,120,.55)}
-  .btn:active{transform:scale(.97)}
-  .hint{position:fixed;bottom:14px;left:0;width:100%;text-align:center;z-index:6;color:#ffc6dd;font-size:13px;opacity:.7;letter-spacing:.3px;pointer-events:none}
-  .ctrls{position:fixed;left:0;bottom:0;width:100%;z-index:8;display:none;pointer-events:none;padding-bottom:10px}
-  .ctrls.show{display:block}
-  .ctrls .lb,.ctrls .rb{position:absolute;bottom:22px;width:52px;height:52px;border-radius:50%;background:rgba(255,70,120,.22);border:2px solid #ff8fb0;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;pointer-events:auto}
-  .ctrls .lb{left:24px}.ctrls .rb{right:24px}
-  @media (max-width:640px){.ctrls.show{display:block}}
+  html,body{height:100%}
+  body{background:radial-gradient(circle at 50% -10%,#1c1630 0%,#0b0d1a 62%,#06060e 100%);
+       font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;overflow:hidden;
+       color:#efe7f6;cursor:crosshair;user-select:none;-webkit-tap-highlight-color:transparent}
+  #sky{position:fixed;inset:0;z-index:1}
+  .wrap{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 7vw;pointer-events:none}
+  .glow{position:relative}
+  .glow .big{font-size:clamp(30px,6.4vw,70px);font-weight:900;line-height:1.12;letter-spacing:.5px;
+    background:linear-gradient(180deg,#fff5fb 0%,#ffd3ea 60%,#ff9ec0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 46px rgba(255,120,170,.35);animation:breath 3.6s ease-in-out infinite}
+  .glow .sub{font-size:clamp(15px,2.1vw,22px);opacity:.86;margin-top:18px;letter-spacing:1px}
+  @keyframes breath{from{transform:scale(1)}50%{transform:scale(1.035)}to{transform:scale(1)}}
+  .wishes{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:10vh 6vw 6vh;text-align:center;pointer-events:none}
+  .wish{min-height:74px;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,2.2vw,24px);line-height:1.55;opacity:.95;font-weight:600;letter-spacing:.4px}
+  .wish b{color:#ffd3ea}
+  .dots{position:fixed;right:20px;bottom:70px;z-index:5;display:flex;flex-direction:column;gap:11px;align-items:center;pointer-events:none}
+  .dots span{width:8px;height:8px;border-radius:50%;background:#cfc1ef;opacity:.45;transition:.4s}
+  .dots span.on{background:#ff9ec0;opacity:.9;width:12px;height:12px;box-shadow:0 0 10px #ff5d8f}
+  .hint{position:fixed;top:18px;left:0;width:100%;text-align:center;z-index:5;font-size:13px;color:#b9aae0;opacity:.7;letter-spacing:.5px;pointer-events:none}
+  .candle{position:fixed;left:22px;bottom:26px;width:34px;z-index:5;pointer-events:auto;cursor:pointer;opacity:.92;transition:.3s}
+  .candle:hover{transform:scale(1.08);opacity:1}
+  .candle .fl{height:30px;font-size:26px;line-height:30px;text-align:center;animation:flame 1.1s ease-in-out infinite alternate}
+  @keyframes flame{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+  .candle .st{height:6px;background:linear-gradient(#6b4a2f,#3a2616);border-radius:3px;margin-top:2px}
+  #foot{position:fixed;left:0;right:0;bottom:54px;z-index:4;text-align:center;font-size:13px;color:#8f7fb5;opacity:.75;padding:0 6vw;pointer-events:none;line-height:1.6}
+  .night-btn{display:inline-block;margin-top:26px;padding:14px 38px;border:1px solid #b9a8e6;border-radius:999px;color:#efe7f6;
+    font-size:16px;font-weight:700;letter-spacing:1px;text-decoration:none;pointer-events:auto;cursor:pointer;
+    background:rgba(255,120,170,.08);transition:.25s}
+  .night-btn:hover{background:rgba(255,120,170,.2);box-shadow:0 0 24px rgba(255,120,170,.35)}
+  @media (max-width:640px){.dots{right:10px;bottom:56px;gap:8px}}
 </style>
 </head>
 <body>
-<div id="wrap"><canvas id="game"></canvas></div>
+<canvas id="sky"></canvas>
 
-<div class="hud"><span class="sc" id="score">0</span><span class="lv" id="level">станция 1</span></div>
-<div class="lives" id="lives">♥♥♥♥♥</div>
-<div id="float"></div>
-<div id="big"></div>
+<div class="hint">кликни по луне — новое пожелание и падающая звезда</div>
 
-<div class="ov" id="menu">
-  <h1>Сберегатель сердец</h1>
-  <p>Сердца падают — лови их в банку любви. Красные и розовые — очки.<br>Чёрные лови в банку: упадёт — разобьётся и отнимет жизнь пойманное — спасёшь.<br>Золотые — самые тёплые: лови, и Оле улетит фраза.<br>Комбо за подряд пойманные. Волна каждые 150 очков.</p>
-  <a class="btn" id="start">Ловить ♥</a>
+<div class="wrap">
+  <div class="glow">
+    <div class="big" id="big">Спокойной ночи, Оля ♥</div>
+    <div class="sub" id="sub">за окном темно, а здесь тепло</div>
+  </div>
+  <a class="night-btn" id="wishBtn">Ещё одно пожелание</a>
 </div>
 
-<div class="ov" id="over" style="display:none">
-  <h1>Оля, я люблю тебя ♥</h1>
-  <div class="sc-big" id="finalscore">0</div>
-  <p id="finalmsg">упало слишком много сердец — но ни одно из них не было напрасным.</p>
-  <a class="btn" id="again">Ещё раз ♥</a>
+<div class="wishes" id="wishes"></div>
+<div class="dots" id="dots"></div>
+
+<div class="candle" id="candle" title="задуть свечу">
+  <div class="fl">🕯️</div>
+  <div class="st"></div>
 </div>
 
-<div class="ctrls" id="ctrls"><div class="lb" id="lbtn">◀</div><div class="rb" id="rbtn">▶</div></div>
-<div class="hint">← → / A D · на телефоне — кнопки внизу или веди пальцем · P — пауза</div>
+<div id="foot">спи спокойно · пусть тебе приснится всё хорошее<br>сайт никогда не гаснет сам — побудь со мной ещё минуту</div>
 
 <script>
-var W = function(){ return window.innerWidth; }, H = function(){ return window.innerHeight; };
-var cv = document.getElementById('game'), cx = cv.getContext('2d');
-var wrap = document.getElementById('wrap');
-var elScore = document.getElementById('score'), elLevel = document.getElementById('level'), elLives = document.getElementById('lives');
-var floatL = document.getElementById('float'), bigL = document.getElementById('big');
+var W = function(){ return window.innerWidth; };
+var H = function(){ return window.innerHeight; };
+var cv = document.getElementById('sky'), cx = cv.getContext('2d');
+var bigEl = document.getElementById('big'), subEl = document.getElementById('sub');
+var wishWrap = document.getElementById('wishes'), dotsWrap = document.getElementById('dots');
 
 var dpr = Math.min(window.devicePixelRatio||1, 2);
-function sizeCanvas(){ cv.width = W()*dpr; cv.height = H()*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
-sizeCanvas(); window.addEventListener('resize', function(){ sizeCanvas(); sceneResize(); });
+function sizeCv(){ cv.width = Math.max(1,W()*dpr); cv.height = Math.max(1,H()*dpr); cx.setTransform(dpr,0,0,dpr,0,0); }
+sizeCv();
+window.addEventListener('resize', sizeCv);
 
-/* ---------- фон: статичное звёздное небо (рисуется один раз в буфер) ---------- */
-var bgCanvas = document.createElement('canvas'), bgx = bgCanvas.getContext('2d');
-function makeBg(){
-  bgCanvas.width = Math.max(1, W()*dpr); bgCanvas.height = Math.max(1, H()*dpr);
-  bgx.fillStyle = '#0a040e'; bgx.fillRect(0,0,bgCanvas.width,bgCanvas.height);
-  var n = Math.min(140, Math.floor((W()*H())/9000));
-  for(var i=0;i<n;i++){ var x=Math.random()*bgCanvas.width, y=Math.random()*bgCanvas.height, r=.4+Math.random()*1.2, a=.25+Math.random()*.6;
-    bgx.fillStyle='rgba(255,200,220,'+a.toFixed(2)+')'; bgx.fillRect(x,y,r,r); }
+/* ---------- пожелания: много, тёплых, про Олю ---------- */
+var wishes = [
+  ['Спокойной ночи, Оля.','Пусть эта ночь будет тихой, как шёпот, и тёплой, как ладонь.'],
+  ['Пусть тебе приснится всё хорошее.','Всё, что ты любишь — в одном сне.'],
+  ['Звёзды сегодня светят только тебе.','Каждая — потому что ты улыбнулась утром.'],
+  ['Я люблю тебя.','Даже когда ты спишь — особенно тогда.'],
+  ['I love you.','До луны, обратно и ещё раз до луны.'],
+  ['Спи, моё солнышко.','Завтра будет новый день — и он будет добрым.'],
+  ['Пусть за окном дождь.','А внутри тебя — лето и покой.'],
+  ['Оля, ты — самый тёплый вечер.','Спокойной ночи, самый тёплый вечер.'],
+  ['Морфей, будь к ней нежен.','Оля сегодня летает во сне — не мешай ей летать.'],
+  ['Я люблю тебя очень, очень, очень сильно.','Настолько, что даже луна стесняется это повторять.'],
+  ['Закрой глаза.','Я побуду здесь, пока ты не уснёшь.'],
+  ['Добрых снов.','Пусть тебе приснится море — и я рядом с ним.'],
+  ['Сладких снов, Оля ♥','Без будильника, без тревог, без всего плохого.']
+];
+var cur = 0;
+
+/* ---------- звёздное небо ---------- */
+var stars = [];
+function makeStars(){
+  stars = [];
+  var n = Math.min(160, Math.max(40, Math.floor((W()*H())/7000)));
+  for(var i=0;i<n;i++) stars.push({x:Math.random()*W(), y:Math.random()*H(), r:.5+Math.random()*1.5, a:.25+Math.random()*.75, tw:.02+Math.random()*.06, ph:Math.random()*6.28});
 }
-makeBg();
+makeStars();
+window.addEventListener('resize', makeStars);
 
-/* ---------- фразы ---------- */
-var phrases = ['Я люблю тебя','I love you','Я люблю тебя очень, очень, очень сильно','Я невероятно сильно люблю тебя, Оля ♥','Ты — моё самое любимое чудо','Оля, ты сводишь меня с ума — и мне это нравится','Я люблю тебя больше, чем вчера'];
-var waveNames = ['ВОЛНА СЕРДЕЦ','ЛЮБОВНЫЙ ШТОРМ','СЕРДЦА ПАДАЮТ ГРАДОМ','ОМ. НЕТ, ОЛЯ','МОРЕ ДЛЯ ОЛИ'];
+var shootTimer = 0;
+var shooters = [];  /* падающие звёзды: {x,y,vx,vy,life} */
 
-/* ---------- состояние ---------- */
-var running = false, paused = false;
-var score = 0, lives = 5, combo = 0, comboT = 0, level = 1;
-var hearts = [], pile = [], fly = [], bigQueue = [];
-var shake = 0, waveTimer = 0;
-
-var basket = { x: W()/2, y: H()-62, w: 78, h: 34, tx: W()/2 };
-
-var spawnAcc = 0, SPAWN_BASE = 780, SPAWN_MIN = 240;
-var lastCatchWasMiss = true;
-
-var KEY = {};
-window.addEventListener('keydown', function(e){ KEY[e.key]=true; if(e.key==='p'||e.key==='P'||e.key==='Escape') paused=!paused; });
-window.addEventListener('keyup', function(e){ KEY[e.key]=false; });
-
-var pressedBtn = null;
-function bindBtn(id, dx){ var b=document.getElementById(id); if(!b) return;
-  b.addEventListener('touchstart', function(e){ e.preventDefault(); pressedBtn=dx; }, {passive:false});
-  b.addEventListener('touchend', function(e){ e.preventDefault(); pressedBtn=0; }); }
-bindBtn('lbtn',-1); bindBtn('rbtn',1);
-var touchX = null;
-cv.addEventListener('touchstart', function(e){ e.preventDefault(); var t=e.touches[0]; touchX=t.clientX; basket.tx = t.clientX; }, {passive:false});
-cv.addEventListener('touchmove', function(e){ e.preventDefault(); var t=e.touches[0]; touchX=t.clientX; basket.tx = t.clientX; }, {passive:false});
-cv.addEventListener('touchend', function(e){ touchX=null; });
-
-/* ---------- сердечко ---------- */
-function drawHeart(x,y,size,soft){
-  var s=size/34; cx.beginPath(); cx.moveTo(x,y);
-  cx.bezierCurveTo(x-14*s,y-16*s, x-27*s,y-7*s, x,y-23*s);
-  cx.bezierCurveTo(x+27*s,y-7*s, x+14*s,y-16*s, x,y); cx.closePath();
-  if(soft){ var g=cx.createRadialGradient(x,y-size*.25,size*.12,x,y,size*.9); g.addColorStop(0,'#ff9ec8'); g.addColorStop(1,'#ff2e6e'); cx.fillStyle=g; }
-  else cx.fillStyle = '#ff3b70';
-  cx.fill();
-}
-function drawGoldHeart(x,y,size){
-  var s=size/34; cx.beginPath(); cx.moveTo(x,y);
-  cx.bezierCurveTo(x-14*s,y-16*s, x-27*s,y-7*s, x,y-23*s);
-  cx.bezierCurveTo(x+27*s,y-7*s, x+14*s,y-16*s, x,y); cx.closePath();
-  var g=cx.createRadialGradient(x,y-size*.25,size*.1,x,y,size); g.addColorStop(0,'#fff3b0'); g.addColorStop(1,'#ff9d2e'); cx.fillStyle=g; cx.fill();
-  cx.fillStyle='#ffeb8a'; cx.fillRect(x-1,y-11,2,2); cx.fillRect(x+3,y-5,2,2);
-}
-function drawBlackHeart(x,y,size){
-  var s=size/34; cx.beginPath(); cx.moveTo(x,y);
-  cx.bezierCurveTo(x-14*s,y-16*s, x-27*s,y-7*s, x,y-23*s);
-  cx.bezierCurveTo(x+27*s,y-7*s, x+14*s,y-16*s, x,y); cx.closePath();
-  cx.fillStyle='#2b1220'; cx.fill();
-  cx.strokeStyle='#5a2b40'; cx.lineWidth=1.5; cx.stroke();
-  cx.fillStyle='#964a66'; cx.beginPath(); cx.arc(x+6,y-8,2.2,0,6.2832); cx.fill();
+function drawMoon(){
+  var mx = W()*0.82, my = H()*0.18, mr = Math.min(78, W()*0.10);
+  var g = cx.createRadialGradient(mx-mr*0.35, my-mr*0.4, mr*0.1, mx, my, mr*1.5);
+  g.addColorStop(0,'#ffffff'); g.addColorStop(0.25,'#fbf3d8'); g.addColorStop(1,'rgba(240,220,170,0)');
+  cx.beginPath(); cx.arc(mx,my,mr,0,6.2832); cx.fillStyle=g; cx.fill();
+  /* лёгкий ореол */
+  var h = cx.createRadialGradient(mx,my,mr*0.6,mx,my,mr*2.2);
+  h.addColorStop(0,'rgba(250,240,200,0.28)'); h.addColorStop(1,'rgba(250,240,200,0)');
+  cx.fillStyle=h; cx.beginPath(); cx.arc(mx,my,mr*2.2,0,6.2832); cx.fill();
 }
 
-/* ---------- спавн ---------- */
-function spawnHeart(){
-  var r = Math.random();
-  var type = r<0.10 ? 'gold' : (r<0.22 ? 'black' : (r<0.55 ? 'pink' : 'red'));
-  var size = type==='gold' ? 30+Math.random()*14 : (type==='black'? 24+Math.random()*12 : 18+Math.random()*18);
-  hearts.push({x: 30+Math.random()*(W()-60), y: -30, vy: 1.6+Math.random()*1.9 + Math.min(level,12)*0.06,
-    vx: (Math.random()-.5)*.6, rot: Math.random()*360, rv: (Math.random()-.5)*2,
-    type: type, size: size, life: 1, sway: Math.random()*6.28, s: type==='black'?1.02:0.99});
+/* ---------- цикл: небо ---------- */
+function skyLoop(){
+  var t = Date.now();
+  cx.clearRect(0,0,W(),H());
+  drawMoon();
+  for(var i=0;i<stars.length;i++){ var s=stars[i];
+    s.ph += s.tw; var al = 0.3+0.7*(0.5+0.5*Math.sin(s.ph));
+    cx.fillStyle='rgba(245,230,245,'+al.toFixed(2)+')';
+    cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.2832); cx.fill();
+  }
+  /* падающие звёзды */
+  if(Math.random()<0.004 && shooters.length<3){ shooters.push({x:Math.random()*W()*0.7+W()*0.15, y:H()*0.12, vx:1.6+Math.random()*2, vy:3.2+Math.random()*3.4, life:1, dec:0.012+Math.random()*0.016}); }
+  for(var j=shooters.length-1;j>=0;j--){ var sh=shooters[j];
+    sh.x+=sh.vx; sh.y+=sh.vy; sh.life-=sh.dec;
+    if(sh.life<=0 || sh.y>H()*0.9){ shooters.splice(j,1); continue; }
+    cx.strokeStyle='rgba(255,245,215,'+Math.max(0,sh.life)+')'; cx.lineWidth=2.2;
+    cx.beginPath(); cx.moveTo(sh.x,sh.y); cx.lineTo(sh.x-sh.vx*8,sh.y-sh.vy*8); cx.stroke();
+    cx.fillStyle='rgba(255,245,215,'+Math.max(0,sh.life)+')';
+    cx.beginPath(); cx.arc(sh.x,sh.y,2.6,0,6.2832); cx.fill();
+  }
+  requestAnimationFrame(skyLoop);
 }
-function spawnWave(){
-  for(var i=0;i<14+Math.floor(level/2)*2;i++){ var t = Math.random();
-    var type = t<0.12?'gold':(t<0.26?'black':(t<0.6?'pink':'red'));
-    hearts.push({x:20+Math.random()*(W()-40), y:-40-Math.random()*160, vy:1.5+Math.random()*2.2, vx:(Math.random()-.5)*.7,
-      rot:Math.random()*360, rv:(Math.random()-.5)*3, type:type, size: type==='gold'?34+Math.random()*12:(type==='black'?26+Math.random()*10:18+Math.random()*16), sway:Math.random()*6.28});
+skyLoop();
+
+/* ---------- смена пожеланий ---------- */
+function applyWish(){
+  var w = wishes[cur];
+  bigEl.textContent = w[0];
+  subEl.textContent = w[1];
+  /* нижняя лента — остальные пожелания слегка */
+  wishWrap.innerHTML = '';
+  for(var i=0;i<wishes.length;i++){ if(i===cur) continue;
+    var el = document.createElement('div'); el.className='wish';
+    el.innerHTML = wishes[i][0]+' <b>♥</b>';
+    el.style.opacity = '0.'+(40+Math.floor(Math.random()*30));
+    wishWrap.appendChild(el);
   }
 }
-
-/* ---------- поплавки ---------- */
-function flyText(msg, x, y, cls){
-  var el = document.createElement('div'); el.className = 'lbl'+(cls||'');
-  el.textContent = msg; el.style.left = (x||Math.random()*W())+'px'; el.style.top = (y||H()*0.55)+'px';
-  floatL.appendChild(el); setTimeout(function(){ el.remove(); }, 2700);
+function nextWish(dir){
+  cur = (cur + (dir||1) + wishes.length) % wishes.length;
+  applyWish();
+  burstStars();
+  /* точки навигации: перестраиваем */
+  buildDots();
 }
-function bigText(msg){ var el=document.createElement('div'); el.className='big'; el.textContent=msg; bigL.appendChild(el); setTimeout(function(){ el.remove(); }, 2300); }
-
-function catchHeart(h){
-  if(h.type==='gold'){ score += 10*Math.max(1,combo); flyText('×'+(10*Math.max(1,combo))+' · '+phrases[Math.floor(Math.random()*phrases.length)], h.x, h.y-20, '');
-    bigQueue.push(phrases[Math.floor(Math.random()*phrases.length)]); if(bigQueue.length>1) bigQueue.shift(); }
-  else if(h.type==='black'){ score += 5; combo = Math.max(0,combo); flyText('спасено +5', h.x, h.y-20); }
-  else { score += Math.max(1,combo); }
-  combo++; comboT = 0; lastCatchWasMiss = false;
-  if(combo>1 && combo%5===0) flyText('комбо ×'+combo, W()/2, H()*.62, '');
-  while(level<12 && score >= 80*level){ level++; elLevel.textContent = 'станция '+level; flyText('станция '+level, W()/2, H()*.4, ''); }
-  elScore.textContent = score;
-  burstAt(h.x, h.y, h.type==='gold'?26:16);
+function buildDots(){
+  dotsWrap.innerHTML='';
+  for(var i=0;i<wishes.length;i++){ var sp=document.createElement('span'); if(i===cur) sp.className='on'; dotsWrap.appendChild(sp); }
 }
-function missHeart(h){
-  if(h.type==='black'){ lives--; elLives.textContent = '♥'.repeat(Math.max(0,lives)); shake = 9; flyText('разбилось… −1', h.x, H()-70); }
-  else if(h.type==='gold'){ flyText('упущенное золотое…', h.x, H()-60); }
-  else { combo = 0; }
-  if(h.type==='red'||h.type==='pink'){ pile.push({x:h.x, r:8+Math.random()*10}); if(pile.length>60) pile.shift(); }
-  if(lives<=0){ gameOver(); }
-}
+buildDots();
+function burstStars(){ for(var k=0;k<9;k++){ var a=Math.random()*6.2832, sp=.5+Math.random()*2.2; shooters.push({x:W()*0.82,y:H()*0.18,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp+1.2,life:1,dec:.02+Math.random()*.03}); } }
 
-/* ---------- взрыв частиц ---------- */
-var parts = [];
-function burstAt(x,y,n){ for(var i=0;i<n;i++){ var a=Math.random()*6.2832, sp=1+Math.random()*4.6;
-    parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.6,size:8+Math.random()*18,rot:Math.random()*360,rv:(Math.random()-.5)*6,l:.8,dec:.012+Math.random()*.02,g:.11,sway:Math.random()*6.28,type:Math.random()<.5?'r':'g'}); } }
+document.getElementById('sky').addEventListener('click', function(e){ if(e.target===cv){ nextWish(1); } });
+/* клик по луне падаем на canvas — луна в нём; клики по кнопке и свече не мешают */
+document.getElementById('wishBtn').addEventListener('click', function(ev){ ev.preventDefault(); nextWish(1); });
+document.getElementById('candle').addEventListener('click', function(){
+  subEl.textContent = 'свеча задута. темнота — тоже объятие.';
+  burstStars();
+  setTimeout(function(){ subEl.textContent = wishes[cur][1]; }, 2600);
+});
 
-/* ---------- игровой цикл ---------- */
-function sceneResize(){ basket.y = H()-62; if(basket.tx<30) basket.tx=W()/2; sizeCanvas(); makeBg(); }
-var lastT = performance.now();
-function frame(now){
-  requestAnimationFrame(frame);
-  if(!running || paused){ lastT=now; return; }
-  var dt = Math.min(33, now-lastT); lastT = now;
+/* точки-навигация: тап по точке — конкретное пожелание */
+dotsWrap.addEventListener('click', function(e){
+  var idx = Array.prototype.slice.call(dotsWrap.children).indexOf(e.target);
+  if(idx>=0 && idx<wishes.length){ cur = idx; applyWish(); buildDots(); burstStars(); }
+});
+/* кнопки клавиатуры: стрелка вправо/влево — смена пожелания, пробел — тоже */
+window.addEventListener('keydown', function(e){
+  if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); nextWish(1); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); cur=(cur-1+wishes.length)%wishes.length; nextWish(0); }
+});
 
-  /* ввод */
-  if(pressedBtn) basket.tx += pressedBtn* (7+Math.min(level,12)*0.4);
-  if(KEY['ArrowLeft']||KEY['a']||KEY['A']||KEY['ф']||KEY['Ф']) basket.tx -= 7+Math.min(level,12)*0.4;
-  if(KEY['ArrowRight']||KEY['d']||KEY['D']||KEY['в']||KEY['В']) basket.tx += 7+Math.min(level,12)*0.4;
-  if(touchX!==null) basket.tx = touchX;
-  basket.tx = Math.max(basket.w/2, Math.min(W()-basket.w/2, basket.tx));
-  basket.x += (basket.tx - basket.x)*Math.min(1, dt*0.026);
+/* покачивание большой надписи от движения мыши (лёгкое) */
+document.addEventListener('mousemove', function(e){
+  var x = (e.clientX/W()-0.5)*6;
+  var y = (e.clientY/H()-0.5)*4;
+  bigEl.style.transform = 'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+  setTimeout(function(){ bigEl.style.transform=''; }, 400);
+});
 
-  /* спавн */
-  spawnAcc += dt;
-  var rate = Math.max(SPAWN_MIN, SPAWN_BASE - level*46 - Math.min(700, score*1.4));
-  while(spawnAcc >= rate){ spawnAcc -= rate; spawnHeart(); }
-  if(score>0 && score%150===0 && !waveBusy){ waveBusy = true; spawnWave(); bigText(waveNames[Math.floor(Math.random()*waveNames.length)]); }
-  if(score%150!==0) waveBusy = false;
-
-  /* движение сердец + коллизии */
-  var bw = basket.w, bx = basket.x, by = basket.y;
-  for(var i=hearts.length-1;i>=0;i--){ var h=hearts[i];
-    h.sway+=0.03; h.x += h.vx + Math.sin(h.sway)*0.3; h.y += h.vy*(h.type==='black'?1.15:1);
-    h.rot += h.rv;
-    if(h.x<20){ h.x=20; h.vx*=-0.3; } if(h.x>W()-20){ h.x=W()-20; h.vx*=-0.3; }
-    var inBasket = Math.abs(h.x-bx) < bw*0.72 && h.y > by-14 && h.y < by+26;
-    if(inBasket){ h.dead=true; catchHeart(h); hearts.splice(i,1); continue; }
-    if(h.y > H()+34){ h.dead=true; missHeart(h); hearts.splice(i,1); continue; }
-  }
-
-  /* комбо таймер */
-  comboT += dt; if(comboT>1250) combo=0;
-
-  /* рисование */
-  cx.save();
-  if(shake>0){ cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake); shake*=0.82; if(shake<0.4) shake=0; }
-  cx.drawImage(bgCanvas,0,0,W(),H());
-  /* куча на земле */
-  for(var j=0;j<pile.length;j++){ var p=pile[j];
-    cx.save(); cx.translate(p.x, H()-6); cx.rotate(p.j||0); cx.fillStyle='rgba(255,90,140,'+(0.35+j*0.005).toFixed(2)+')';
-    cx.beginPath(); cx.arc(0,0,p.r,0,6.2832); cx.fill(); cx.restore();
-    p.j = (p.j||0)+0.06; if(p.r>2) p.r*=0.992; }
-  /* банка */
-  cx.save(); cx.translate(bx,by); cx.rotate(Math.sin(now*0.002)*0.05);
-  cx.fillStyle='rgba(255,70,120,.16)'; cx.strokeStyle='#ff8fb0'; cx.lineWidth=2;
-  cx.beginPath(); cx.moveTo(bx-bw*0.8,by-bh2); cx.quadraticCurveTo(bx-bw*1.15,by+6,bx-bw*0.7,by+16);
-  cx.lineTo(bx+bw*0.7,by+16); cx.quadraticCurveTo(bx+bw*1.15,by+6,bx+bw*0.8,by-bh2); cx.closePath(); cx.fill(); cx.stroke();
-  /* ручка банки */
-  cx.beginPath(); cx.moveTo(bx-bw*0.72,by-bh2); cx.quadraticCurveTo(bx-bw*1.05,by-bh2-16,bx-bw*0.3,by-bh2-14); cx.stroke();
-  cx.beginPath(); cx.moveTo(bx+bw*0.72,by-bh2); cx.quadraticCurveTo(bx+bw*1.05,by-bh2-16,bx+bw*0.3,by-bh2-14); cx.stroke();
-  cx.restore();
-  var bh2 = basket.h/2; /* заполнение строкой выше — сдвиг объявления допустим (var) */
-  /* сердца */
-  for(var k=0;k<hearts.length;k++){ var h2=hearts[k];
-    cx.save(); cx.translate(h2.x,h2.y); cx.rotate(h2.rot*0.0174533);
-    if(h2.type==='gold') drawGoldHeart(0,0,h2.size);
-    else if(h2.type==='black') drawBlackHeart(0,0,h2.size);
-    else drawHeart(0,0,h2.size, h2.type==='pink');
-    cx.restore();
-    /* блеск падающих */
-    if(h2.type==='gold' && Math.floor(now/120)%3===0){ cx.fillStyle='rgba(255,240,180,.9)'; cx.fillRect(h2.x-2,h2.y-13,3,3); }
-  }
-  /* частицы */
-  for(var m=parts.length-1;m>=0;m--){ var pt=parts[m];
-    pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=pt.g; pt.rot+=pt.rv; pt.l-=pt.dec;
-    if(pt.l<=0||pt.y>H()+30){ parts.splice(m,1); continue; }
-    cx.save(); cx.globalAlpha=Math.max(0,pt.l); cx.translate(pt.x,pt.y); cx.rotate(pt.rot*0.0174533);
-    if(pt.type==='g') drawGoldHeart(0,0,pt.size,true); else drawHeart(0,0,pt.size,true);
-    cx.restore();
-  }
-  cx.globalAlpha=1;
-  cx.restore();
-
-  /* большая фраза золотого сердца */
-  if(bigQueue.length && Math.floor(now/600)%2===0 && !shownBig){ shownBig=true;
-    var f=document.createElement('div'); f.className='lbl'; f.textContent=bigQueue[0]; f.style.left='50%'; f.style.top=(H()*0.32)+'px'; f.style.fontSize='22px'; f.style.fontWeight='800'; floatL.appendChild(f); setTimeout(function(){ f.remove(); },2700); }
-  if(Math.floor(now/600)%2!==0) shownBig=false;
-}
-requestAnimationFrame(frame);
-
-/* ---------- управление игрой ---------- */
-function reset(){
-  score=0; lives=5; combo=0; level=1; hearts=[]; pile=[]; parts=[]; fly=[]; bigQueue=[];
-  basket.tx = W()/2; basket.x = W()/2; spawnAcc=0; waveBusy=false; shownBig=false;
-  elScore.textContent='0'; elLives.textContent='♥♥♥♥♥'; elLevel.textContent='станция 1';
-}
-function startGame(){
-  reset(); running=true; document.getElementById('menu').style.display='none'; document.getElementById('over').style.display='none';
-  document.body.style.overflow='hidden'; $('ctrls').classList.add('show'); lastT=performance.now();
-}
-function gameOver(){
-  running=false; document.getElementById('over').style.display='flex';
-  document.getElementById('finalscore').textContent = score;
-  var msgs = ['Оля, я люблю тебя — и ни одно упавшее сердце этого не изменит.','Комбо было короткое, а любовь — длинная.','Сердца падали, банка стояла — зато ты улыбнулась.','Счёт — просто число. Ты — не просто число.'];
-  document.getElementById('finalmsg').textContent = msgs[Math.floor(Math.random()*msgs.length)];
-  burstAt(W()/2, H()/2-40, 90);
-}
-document.getElementById('start').addEventListener('click', startGame);
-document.getElementById('again').addEventListener('click', startGame);
+applyWish();
 </script>
 </body>
 </html>
